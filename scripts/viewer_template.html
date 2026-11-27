@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Kamera Hareketleri</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1c1c1a; --muted:#6b6b66; --card:#fff; --line:#e4e4df; --accent:#2f5d8a; --code:#f3f3ef; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --fg:#ececea; --muted:#9a9a94; --card:#1f1f1d; --line:#33332f; --accent:#8ab4e0; --code:#262624; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:32px 24px 12px; max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; color:var(--muted); }
+  .bar { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:2; }
+  .bar-in { max-width:1100px; margin:0 auto; padding:12px 24px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input[type=search] { flex:1 1 240px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); font:inherit; }
+  .chip { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .chip[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  main { max-width:1100px; margin:0 auto; padding:16px 24px 64px; }
+  .count { color:var(--muted); font-size:13px; margin:4px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .card h3 { margin:0; font-size:16px; }
+  .card .en { color:var(--muted); font-size:13px; }
+  .card p { margin:0; }
+  .kat { font-size:12px; color:var(--accent); font-weight:600; }
+  pre { margin:0; padding:10px; background:var(--code); border-radius:8px; white-space:pre-wrap; font:12.5px/1.5 ui-monospace, Consolas, monospace; }
+  .dikkat { font-size:13px; color:var(--muted); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tags span { font-size:11.5px; border:1px solid var(--line); border-radius:6px; padding:1px 6px; margin-right:4px; color:var(--muted); }
+  button.copy { border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:6px; padding:3px 10px; cursor:pointer; font:inherit; font-size:12.5px; }
+  footer { max-width:1100px; margin:0 auto; padding:0 24px 40px; color:var(--muted); font-size:13px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Video Kamera Hareketleri</h1>
+  <p>Her hareket için Türkçe açıklama ve İngilizce kamera promptu. <code>{subject}</code> kısmını kendi öznenizle değiştirin.</p>
+</header>
+<div class="bar"><div class="bar-in" id="bar">
+  <input type="search" id="q" placeholder="Ara: orbit, gerilim, ürün, zoom…" aria-label="Ara">
+</div></div>
+<main>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  Kaynak ve ilham: <a href="https://opendirector.co/learn/camera-movements-for-ai-video-prompts/">OpenDirector — Camera Movements for AI Video</a>. Açıklamalar ve promptlar bu depo için özgün olarak yazılmıştır.
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const katAd = Object.fromEntries(DATA.kategoriler.map(k => [k.id, k.ad]));
+let aktif = "hepsi";
+const bar = document.getElementById("bar"), q = document.getElementById("q");
+const grid = document.getElementById("grid"), count = document.getElementById("count");
+
+function chip(id, ad) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = ad; b.setAttribute("aria-pressed", id === aktif);
+  b.onclick = () => { aktif = id; bar.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); ciz(); };
+  bar.appendChild(b);
+}
+chip("hepsi", "Hepsi");
+DATA.kategoriler.forEach(k => chip(k.id, k.ad));
+
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function ciz() {
+  const s = q.value.trim().toLocaleLowerCase("tr");
+  const list = DATA.hareketler.filter(h =>
+    (aktif === "hepsi" || h.kategori === aktif) &&
+    (!s || [h.id, h.en, h.tr, h.aciklama, h.etki, ...h.etiketler].join(" ").toLocaleLowerCase("tr").includes(s)));
+  count.textContent = `${list.length} hareket gösteriliyor`;
+  grid.replaceChildren(...list.map(h => {
+    const c = el("article", "card");
+    c.append(el("div", "kat", katAd[h.kategori] + (h.sure ? " · " + h.sure : "")));
+    const t = el("h3", null, h.tr); c.append(t, el("div", "en", h.en));
+    c.append(el("p", null, h.aciklama), el("p", null, "Etki: " + h.etki));
+    c.append(el("pre", null, h.prompt));
+    c.append(el("p", "dikkat", "Dikkat: " + h.dikkat));
+    const row = el("div", "row"), tags = el("div", "tags");
+    h.etiketler.forEach(e => tags.append(el("span", null, e)));
+    const btn = el("button", "copy", "Kopyala");
+    btn.onclick = async () => { await navigator.clipboard.writeText(h.prompt); btn.textContent = "Kopyalandı"; setTimeout(() => btn.textContent = "Kopyala", 1200); };
+    row.append(tags, btn); c.append(row);
+    return c;
+  }));
+}
+q.addEventListener("input", ciz);
+ciz();
+</script>
+</body>
+</html>

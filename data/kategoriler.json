@@ -1,0 +1,10 @@
+[
+  {"id": "pan-tilt", "sira": 1, "ad": "Pan ve Tilt", "en": "Pan and tilt", "ozet": "Kamera yerinden kıpırdamaz; yalnızca kendi ekseni etrafında döner, eğilir ya da yuvarlanır."},
+  {"id": "zoom-lens", "sira": 2, "ad": "Zoom ve Lens", "en": "Zoom and lens", "ozet": "Kamera gövdesi sabit kalır; görüntüyü değiştiren lensin odak uzaklığıdır. Dolly zoom gibi karma teknikler de burada."},
+  {"id": "dolly-track", "sira": 3, "ad": "Dolly ve Takip", "en": "Dolly and track", "ozet": "Kamera fiziksel olarak ileri, geri ya da özneyle birlikte hareket eder; arka plan ve ön plan birbirine göre kayar."},
+  {"id": "fiziksel", "sira": 4, "ad": "Fiziksel Hareketler", "en": "Physical moves", "ozet": "Yana kayma (truck/slider), dikey yükselme (pedestal), yay ve tam tur (arc/orbit) gibi kameranın uzayda yer değiştirdiği hareketler."},
+  {"id": "el-govde", "sira": 5, "ad": "Elde ve Gövdeye Bağlı", "en": "Handheld and body-mounted", "ozet": "Kamerayı bir insan taşır ya da kameraman/oyuncu bedenine bağlıdır; doğal salınım veya yüzer gibi akıcılık verir."},
+  {"id": "vinc-drone", "sira": 6, "ad": "Vinç, Drone ve Havadan", "en": "Crane, drone and aerial", "ozet": "Kamera yükselir, alçalır ya da havadan uçar; ölçek, mekan ve büyüklük duygusu kurar."},
+  {"id": "arac", "sira": 7, "ad": "Araç Çekimleri", "en": "Vehicles", "ozet": "Kamera bir aracın üstüne, içine ya da onu izleyen başka bir araca bağlanır."},
+  {"id": "ozel", "sira": 8, "ad": "Özel Efektler", "en": "Specials", "ozet": "Göze batan efekt çekimleri. Bir videoda en fazla bir kez ve bir amaçla kullanın."}
+]
