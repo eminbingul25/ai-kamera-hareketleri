@@ -28,7 +28,9 @@ Nasıl iyi kamera promptu yazılır: **[docs/prompt-rehberi.md](docs/prompt-rehb
 
 ## Tarayıcıda gez
 
-[`docs/index.html`](docs/index.html) dosyasını tarayıcıda açın: kategoriye göre filtreleme, arama ve tek tıkla prompt kopyalama. Depoda GitHub Pages'i `docs/` klasöründen açarsanız aynı sayfa web'de yayınlanır.
+**Canlı site: https://eminbingul25.github.io/ai-kamera-hareketleri/**
+
+Kategoriye göre filtreleme, arama ve tek tıkla prompt kopyalama. Aynı sayfa yerelde [`docs/index.html`](docs/index.html) olarak da açılabilir.
 
 ## Komut satırından prompt üret
 
